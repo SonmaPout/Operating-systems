@@ -146,7 +146,7 @@ static void accept_clients(int server_fd, Fd& client)
     if (client.valid())
       cout << "  клиент уже есть — новое соединение закрыто" << endl;
     else
-      client = move(incoming);
+      client = std::move(incoming);
   }
 }
 
