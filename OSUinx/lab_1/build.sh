@@ -1,4 +1,3 @@
-KEYWORD='Output: '
 
 tmpdir=''    
 partial=''  
@@ -59,12 +58,9 @@ src=$1
 srcdir=$(dirname -- "$src")
 srcfile=$(basename -- "$src")
 
-outname=$(sed -n "/$KEYWORD/{s/^.*$KEYWORD[[:space:]]*//;p;q;}" "$src" \
-          | awk '{print $1}')
+outname=${srcfile%.*}
 
-outname=${outname%\*/}
-
-[ -n "$outname" ] || die 3 "в '$src' не найден комментарий '$KEYWORD имя_файла'"
+[ -n "$outname" ] || die 3 "не удалось определить имя выходного файла"
 
 case $outname in
     */*)  die 3 "имя '$outname' не должно содержать '/' (результат кладётся рядом с исходником)" ;;
