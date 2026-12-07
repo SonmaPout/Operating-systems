@@ -9,7 +9,7 @@
 #include <linux/version.h>
 
 #define PROC_NAME "tsulab"
-#define DEFAULT_SESSION_START 1799600400ULL	/* 2027-01-11 00:00 +07:00 */
+#define DEFAULT_SESSION_START 1799600400ULL
 static unsigned long long session_start = DEFAULT_SESSION_START;
 module_param(session_start, ullong, 0444);
 MODULE_PARM_DESC(session_start, "Начало сессии, Unix-время в секундах");
@@ -30,7 +30,7 @@ static ssize_t procfile_read(struct file *file, char __user *buffer,
 				   "Сессия уже началась\n");
 	} else {
 		left = session_start - now;
-		days = div_u64_rem(left, 86400, &rest);	
+		days = div_u64_rem(left, 86400, &rest);
 
 		length = scnprintf(message, sizeof(message),
 				   "До начала сессии: %llu с (%llu д %02u:%02u:%02u)\n",
@@ -42,7 +42,6 @@ static ssize_t procfile_read(struct file *file, char __user *buffer,
 				       message, length);
 }
 
-/* Структура операций зависит от версии ядра: proc_ops — начиная с 5.6. */
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
 static const struct proc_ops proc_file_ops = {
 	.proc_read = procfile_read,
@@ -59,7 +58,7 @@ static int __init tsulab_init(void)
 	proc_file = proc_create(PROC_NAME, 0444, NULL, &proc_file_ops);
 	if (!proc_file) {
 		pr_err("tsulab: cannot create /proc/%s\n", PROC_NAME);
-		return -ENOMEM;	
+		return -ENOMEM;
 	}
 
 	pr_info("Welcome to the Tomsk State University\n");
