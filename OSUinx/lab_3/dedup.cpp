@@ -192,7 +192,7 @@ int main(int argc, char** argv) {
     }
 
     map<string, vector<Entry>> groups;
-    map<pair<dev_t, ino_t>, nlink_t> links_left;  // для подсчёта освобождённого места
+    map<pair<dev_t, ino_t>, nlink_t> links_left; 
     size_t scanned = 0, errors = 0;
 
     fs::recursive_directory_iterator it(dir, fs::directory_options::skip_permission_denied, ec), end;
