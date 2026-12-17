@@ -35,11 +35,10 @@ curl -s localhost:8080/whoami
 ### Проверка балансировки и масштабирования
 
 ```sh
-sh demo.sh              # 9 запросов к api и 12 задач работникам, затем статистика
-docker compose logs nginx | tail          # в каждой строке upstream=<адрес реплики api>
+sh demo.sh             
+docker compose logs nginx | tail        
 
-docker compose up -d --scale worker=8 --scale api=5   # добавить реплик на лету (nginx перезапускать не надо)
-sh demo.sh              # задачи теперь делятся на 8 работников и время падает
+docker compose up -d --scale worker=8 --scale api=5  
 ```
 
 ### Ручной вызов API
@@ -71,7 +70,6 @@ curl -s localhost:8080/stats
 docker build -t factor-service:1.0 .
 docker swarm init
 docker stack deploy -c compose.yaml factor
-# обновление без остановки сервиса (по одной реплике, новая стартует до остановки старой):
 docker build -t factor-service:1.1 .
 docker service update --image factor-service:1.1 factor_worker
 docker service update --image factor-service:1.1 factor_api
@@ -81,8 +79,8 @@ docker service scale factor_worker=8
 ## Остановка и очистка
 
 ```sh
-docker compose down            # остановить и удалить контейнеры
-docker compose down -v         # то же и удалить данные брокера
+docker compose down           
+docker compose down -v         
 ```
 
 ## Структура
